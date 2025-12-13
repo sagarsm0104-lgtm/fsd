@@ -1,388 +1,111 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>JavaScript City Operations</title>
-</head>
-<body>
-
-<h2>Open the Console to See the Output</h2>
-<p>This page uses prompts to take input from the user.</p>
-
-<script>
-// Log "Hello, World!"
-console.log("Hello, World!");
-
-// Take two numbers from user
-let num1 = Number(prompt("Enter first number:"));
-let num2 = Number(prompt("Enter second number:"));
-
-// Calculate and show sum
-let sum = num1 + num2;
-alert("The sum is: " + sum);
-
-
-// Create an array by taking 5 city names from user
-let cities = [];
-
-for (let i = 0; i < 5; i++) {
-    let city = prompt("Enter city " + (i + 1) + ":");
-    cities.push(city);
-}
-
-// 1. Log the total number of cities
-console.log("Total cities:", cities.length);
-
-// 2. Add a new city at the end (from user)
-let newCity = prompt("Enter a new city to add:");
-cities.push(newCity);
-console.log("After adding new city:", cities);
-
-// 3. Remove the first city
-cities.shift();
-console.log("After removing first city:", cities);
-
-// 4. Find index of a city (user input)
-let searchCity = prompt("Enter a city to search:");
-let index = cities.indexOf(searchCity);
-
-if (index !== -1) {
-    console.log(searchCity + " found at index:", index);
-} else {
-    console.log(searchCity + " not found in the list");
-}
-</script>
-
-</body>
-</html>
-
-
-_________________________________
-
-<!DOCTYPE html>
-<html>
-<head>
-    <title>String Operations</title>
-</head>
-<body>
-
-    <h3>String Operations</h3>
-
-    <!-- Input box for user to enter a string -->
-    <input id="txt" placeholder="Enter a string">
-    <button onclick="run()">OK</button>
-
-    <!-- Output areas -->
-    <p id="out1"></p>
-    <p id="out2"></p>
-    <p id="out3"></p>
-    <p id="out4"></p>
-
-<script>
-
-function run() {
-
-    // Take input string from textbox
-    let str = document.getElementById("txt").value;
-
-    // ---------------------------------------------------
-    // 1. Find Length of String
-    // ---------------------------------------------------
-    document.getElementById("out1").innerText = "Length: " + str.length;
-
-
-    // ---------------------------------------------------
-    // 2. Extract the word "JavaScript" using substring()
-    // ---------------------------------------------------
-    let pos = str.indexOf("JavaScript");   // find starting index
-    
-    let extracted = "";
-    if (pos !== -1) {  
-        // Extract exactly 10 characters → "JavaScript"
-        extracted = str.substring(pos, pos + 10);
-        document.getElementById("out2").innerText = "Extracted: " + extracted;
-    } else {
-        document.getElementById("out2").innerText = "Extracted: Not found";
-    }
-
-
-    // ---------------------------------------------------
-    // 3. Replace "JavaScript" with "HTML"
-    // ---------------------------------------------------
-    let replaced = str.replace("JavaScript", "HTML");
-    document.getElementById("out3").innerText = "Replaced: " + replaced;
-
-
-    // ---------------------------------------------------
-    // 4. Check if the string is a Palindrome
-    // ---------------------------------------------------
-    document.getElementById("out4").innerText =
-        "Palindrome: " + isPalindrome(str);
-}
-
-
-// ---------------------------------------------------
-// FUNCTION: Check if a string is palindrome
-// ---------------------------------------------------
-function isPalindrome(s) {
-
-    // Convert to lowercase & remove spaces
-    let cleaned = s.toLowerCase().replace(/ /g, "");
-
-    // Reverse the string
-    let reversed = cleaned.split("").reverse().join("");
-
-    // Compare original and reversed
-    return cleaned === reversed;
-}
-
-</script>
-
-</body>
-</html>
-____________________
-
-<!DOCTYPE html>
-<html>
-<body>
-
-<h3>Student Object Example</h3>
-
-<button onclick="run()">Show Output</button>
-
-<p id="out"></p>
-
-<script>
-
-// This function runs when the button is clicked
-function run() {
-
-    // Creating the student object
-    let student = {
-        name: "Suhas",                     // String
-        grade: 85,                         // Number
-        subjects: ["Math", "Science", "English"],  // Array
-
-        // Method to display student info
-        displayInfo: function() {
-            return this.name + ", Grade: " + this.grade + ", Subjects: " + this.subjects;
-        }
-    };
-
-    // Dynamically adding 'passed' property
-    student.passed = student.grade >= 40;
-
-    // To store output
-    let result = "";
-
-    // Loop through all keys in the object
-    for (let key in student) {
-
-        // If the key points to the function displayInfo()
-        if (typeof student[key] === "function") {
-            result += key + " : " + student[key]() + "<br>";
-        } 
-        else {
-            result += key + " : " + student[key] + "<br>";
-        }
-    }
-
-    // Displaying result on the web page
-    document.getElementById("out").innerHTML = result;
-}
-
-</script>
-
-</body>
-</html>
-_______________________
-
-<!DOCTYPE html>
-<html>
-<body>
-
-<h3>Event Listener Example</h3>
-
-<!-- Button -->
-<button id="btn">Click Me</button>
-
-<br><br>
-
-<!-- Image -->
-<img id="myImg" 
-     src="https://images.pexels.com/photos/236047/pexels-photo-236047.jpeg?cs=srgb&dl=clouds-cloudy-countryside-236047.jpg&fm=jpg" 
-     width="200">
-
-<script>
-
-// ------------------------------
-// 1. Button click event
-// ------------------------------
-// When the button is clicked, this function runs
-document.getElementById("btn").addEventListener("click", function() {
-    console.log("Button clicked!");   // Log message to console
-});
-
-// ------------------------------
-// 2. Image mouseover event
-// ------------------------------
-// When the mouse pointer moves over the image, the border changes
-document.getElementById("myImg").addEventListener("mouseover", function() {
-    this.style.border = "4px solid red"; // Apply red border to the image
-});
-
-// ------------------------------
-// 3. Document keydown event
-// ------------------------------
-// This event triggers whenever the user presses any key
-document.addEventListener("keydown", function(event) {
-    console.log("Key pressed: " + event.key); // Log the key name
-});
-
-</script>
-
-</body>
-</html>
-________________________-
-
-import React from "react";
-
-function IssueList() {
-  const issues = [
-    { id: 1, title: "Login Bug", description: "Login button not working", status: "Open" },
-    { id: 2, title: "UI Fix", description: "Text overlap on home page", status: "Closed" },
-    { id: 3, title: "API Error", description: "500 error on data fetch", status: "Open" }
-  ];
-
-  return (
-    <div style={{ padding: "20px" }}>
-      <h2>Issue Tracker</h2>
-      {issues.map(issue => (
-        <div key={issue.id} style={{ marginBottom: "20px" }}>
-          <h3>{issue.title}</h3>
-          <p>{issue.description}</p>
-          <p><strong>Status:</strong> {issue.status}</p>
-          <hr />
-        </div>
-      ))}
-    </div>
-  );
-}
-
-export default function App() {
-  return <IssueList />;
-}
-
-
-
-
-npx create-react-app issue-tracker
-cd issue-tracker
-npm start
-
-__________________________
-
-import React, { useState, useEffect } from "react";
-
-export default function App() {
-  // Step 1: Declare state variable 'count' and set initial value 0
-  const [count, setCount] = useState(0);
-
-  // Step 2: useEffect simulates fetching initial data from backend
-  // This runs only once (because dependency array is empty [])
-  useEffect(() => {
-    // Simulate API response setting initial count to 5
-    setCount(5);
-  }, []);
-
-  return (
-    <div style={{ textAlign: "center", marginTop: "50px" }}>
-      <h2>Counter: {count}</h2>
-
-      {/* Increment button */}
-      <button onClick={() => setCount(count + 1)}>+</button><br /><br />
-
-      {/* Decrement button */}
-      <button onClick={() => setCount(count - 1)}>-</button><br /><br />
-
-      {/* Double the count */}
-      <button onClick={() => setCount(count * 2)}>×2</button><br /><br />
-
-      {/* Reset count */}
-      <button onClick={() => setCount(0)}>Reset</button>
-    </div>
-  );
-}
-
-
-
-npx create-react-app issue-tracker
-cd issue-tracker
-npm start
-
-
-__________________________________
-
-const express = require("express");
-const app = express();
-app.use(express.json());
-
-// Logging middleware (required)
-app.use((req, res, next) => {
-  console.log(req.method, req.url);
-  next();
-});
-
-// Dummy product list
-let products = [
-  { id: 1, name: "Laptop", price: 50000 },
-  { id: 2, name: "Mouse", price: 500 }
-];
-
-// Root endpoint
-app.get("/", (req, res) => {
-  res.send("Hello, Express!");
-});
-
-// GET all products
-app.get("/products", (req, res) => res.json(products));
-
-// POST add product
-app.post("/products", (req, res) => {
-  const p = { id: products.length + 1, ...req.body };
-  products.push(p);
-  res.status(201).json(p);
-});
-
-// GET product by id
-app.get("/products/:id", (req, res) => {
-  const p = products.find(x => x.id == req.params.id);
-  if (!p) return res.status(404).send("Not found");
-  res.json(p);
-});
-
-// PUT update product
-app.put("/products/:id", (req, res) => {
-  const p = products.find(x => x.id == req.params.id);
-  if (!p) return res.status(404).send("Not found");
-  p.name = req.body.name;
-  p.price = req.body.price;
-  res.json(p);
-});
-
-// DELETE product
-app.delete("/products/:id", (req, res) => {
-  products = products.filter(x => x.id != req.params.id);
-  res.send("Deleted");
-});
-
-// Start server
-app.listen(3000, () => console.log("Server running on 3000"));
-
-
-
-
-npm init -y
-npm install express
-
-
-node server.js
+# Triangle Classification Program
+
+a = int(input("Enter side a: "))
+b = int(input("Enter side b: "))
+c = int(input("Enter side c: "))
+
+# Check range
+if not (1 <= a <= 10 and 1 <= b <= 10 and 1 <= c <= 10):
+    print("Values out of range")
+else:
+    # Check triangle validity
+    if (a < b + c) and (b < a + c) and (c < a + b):
+        if a == b == c:
+            print("Equilateral Triangle")
+        elif a == b or b == c or a == c:
+            print("Isosceles Triangle")
+        else:
+            print("Scalene Triangle")
+    else:
+        print("Not a Triangle")
+
+=====================================================================
+
+def is_leap(year):
+    return (year % 400 == 0) or (year % 4 == 0 and year % 100 != 0)
+
+def days_in_month(month, year):
+    if month in (1,3,5,7,8,10,12):
+        return 31
+    if month in (4,6,9,11):
+        return 30
+    if month == 2:
+        return 29 if is_leap(year) else 28
+    return 0
+
+def is_valid_date(m, d, y):
+    if not (1812 <= y <= 2014): return False
+    if not (1 <= m <= 12): return False
+    if not (1 <= d <= 31): return False
+    return 1 <= d <= days_in_month(m, y)
+
+def next_date(m, d, y):
+    if not is_valid_date(m, d, y):
+        return "Invalid Date"
+    dim = days_in_month(m, y)
+    if d < dim:
+        return f"{m:02d}/{d+1:02d}/{y:04d}"
+    else:
+        if m < 12:
+            return f"{m+1:02d}/01/{y:04d}"
+        else:
+            return f"01/01/{y+1:04d}"
+
+# ---- User Input Section ----
+m = int(input("Enter month: "))
+d = int(input("Enter day: "))
+y = int(input("Enter year: "))
+
+print("Next Date =", next_date(m, d, y))
+
+
+================================================================
+
+
+def compute_bill(amount, is_member):
+    if amount <= 0:
+        return {"valid": False}
+
+    # member discount rules
+    if is_member:
+        if amount < 200:
+            dr = 0.0
+        elif amount <= 800:
+            dr = 0.10
+        else:
+            dr = 0.15
+    else:
+        dr = 0.0
+
+    discount = round(amount * dr, 2)
+
+    # shipping rule: members get free shipping only if amount > 200
+    if is_member and amount > 200:
+        shipping = 0.0
+    else:
+        shipping = 5.0
+
+    total = round(amount - discount + shipping, 2)
+
+    return {"valid": True, "discount_rate": dr, "discount": discount,
+            "shipping": shipping, "total": total}
+
+
+# -------------------------------
+#        USER INPUT SECTION
+# -------------------------------
+
+amount = float(input("Enter order amount: "))
+member_input = input("Are you a member? (yes/no): ").strip().lower()
+
+is_member = (member_input == "yes")
+
+bill = compute_bill(amount, is_member)
+
+if not bill["valid"]:
+    print("Invalid amount!")
+else:
+    print("Discount Rate:", bill["discount_rate"] * 100, "%")
+    print("Discount:", bill["discount"])
+    print("Shipping:", bill["shipping"])
+    print("Total Amount:", bill["total"])
